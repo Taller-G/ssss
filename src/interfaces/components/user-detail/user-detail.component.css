@@ -1,0 +1,45 @@
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.user-details {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.detail-row {
+  display: flex;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-weight: 500;
+  width: 150px;
+  color: #666;
+}
+
+.value {
+  flex: 1;
+  color: #333;
+}
+
+.active {
+  color: #4caf50;
+  font-weight: 500;
+}
+
+.inactive {
+  color: #f44336;
+  font-weight: 500;
+}
+
+.actions {
+  margin-top: 24px;
+}

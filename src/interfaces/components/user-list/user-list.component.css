@@ -1,0 +1,27 @@
+.actions {
+  margin-bottom: 20px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.active {
+  color: #4caf50;
+  font-weight: 500;
+}
+
+.inactive {
+  color: #f44336;
+  font-weight: 500;
+}

@@ -1,0 +1,61 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>User Details</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div *ngIf="isLoading" class="loading">
+      <mat-spinner></mat-spinner>
+    </div>
+
+    <div *ngIf="!isLoading && user" class="user-details">
+      <div class="detail-row">
+        <span class="label">ID:</span>
+        <span class="value">{{ user.id }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Email:</span>
+        <span class="value">{{ user.email }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">First Name:</span>
+        <span class="value">{{ user.firstName }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Last Name:</span>
+        <span class="value">{{ user.lastName }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Full Name:</span>
+        <span class="value">{{ user.fullName }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Status:</span>
+        <span class="value" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+          {{ user.isActive ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Created:</span>
+        <span class="value">{{ user.createdAt | date:'medium' }}</span>
+      </div>
+
+      <div class="detail-row">
+        <span class="label">Last Updated:</span>
+        <span class="value">{{ user.updatedAt | date:'medium' }}</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button mat-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Back to List
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
