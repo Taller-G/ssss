@@ -1,53 +1,101 @@
-# Nuevasoss
+# NuevasOSS
 
-A production-ready Angular application built with clean architecture principles, Angular Material, TypeScript, and Docker support.
+A production-ready Angular application built with Clean Architecture principles, Angular Material, TypeScript, and Docker.
+
+## Overview
+
+NuevasOSS is a modern web application that demonstrates best practices in software architecture and development. It follows Clean Architecture principles to ensure a maintainable, testable, and scalable codebase.
 
 ## Tech Stack
 
-- **Frontend Framework**: Angular 17
-- **UI Components**: Angular Material
+- **Frontend Framework**: Angular 17+
+- **UI Library**: Angular Material
 - **Language**: TypeScript
 - **Styling**: CSS
 - **Containerization**: Docker
-- **Architecture**: Clean Architecture (Domain-Driven Design)
+- **Web Server**: Nginx (for production)
 
-## Clean Architecture Layers
+## Architecture
 
-This project follows clean architecture principles with the following layers:
+This project follows Clean Architecture principles with four distinct layers:
 
 ### 1. Domain Layer (`src/domain/`)
 - **Purpose**: Contains the core business logic and rules
-- **Contents**: Entities, Value Objects, Domain Services, Repository Interfaces
+- **Components**:
+  - Entities (e.g., User)
+  - Value Objects (e.g., Email, UserId)
+  - Domain Services (e.g., UserValidationService)
+  - Repository Interfaces
 - **Dependencies**: None (pure business logic)
-- **Example**: `User` entity, `Email` value object, `UserRepositoryInterface`
 
 ### 2. Application Layer (`src/application/`)
-- **Purpose**: Orchestrates the flow of data and implements use cases
-- **Contents**: Use Cases, DTOs, Application Services, Port Interfaces
+- **Purpose**: Orchestrates the flow of data and coordinates domain objects
+- **Components**:
+  - Use Cases (e.g., CreateUserUseCase, GetUserUseCase)
+  - DTOs (Data Transfer Objects)
+  - Port Interfaces (e.g., IdGenerator, PasswordHasher)
 - **Dependencies**: Domain layer only
-- **Example**: `CreateUserUseCase`, `UserDTO`, `PasswordHasherInterface`
 
 ### 3. Infrastructure Layer (`src/infrastructure/`)
-- **Purpose**: Implements external concerns like databases and third-party services
-- **Contents**: Repository implementations, External service adapters, Database clients
+- **Purpose**: Implements technical details and external integrations
+- **Components**:
+  - Repository Implementations (e.g., InMemoryUserRepository)
+  - External Service Adapters (e.g., UuidIdGeneratorService)
+  - Third-party integrations
 - **Dependencies**: Domain and Application layers
-- **Example**: `InMemoryUserRepository`, `BcryptPasswordHasherService`
 
 ### 4. Interfaces Layer (`src/interfaces/`)
-- **Purpose**: Handles all external communication (user interface, APIs)
-- **Contents**: Angular components, Services, Routes, Controllers
+- **Purpose**: Handles user interactions and external API endpoints
+- **Components**:
+  - Angular Components
+  - Route Configurations
+  - App Configuration
 - **Dependencies**: Application layer only
-- **Example**: `UserListComponent`, `UserFacadeService`
 
-## Setup Instructions
+## Project Structure
 
-### Prerequisites
+```
+nuevasoss/
+├── src/
+│   ├── domain/              # Core business logic
+│   │   ├── entities/        # Business entities
+│   │   ├── value-objects/   # Value objects
+│   │   ├── repositories/    # Repository interfaces
+│   │   └── services/        # Domain services
+│   ├── application/         # Use cases and application logic
+│   │   ├── use-cases/       # Application use cases
+│   │   ├── dtos/           # Data transfer objects
+│   │   └── ports/          # Port interfaces
+│   ├── infrastructure/      # External dependencies
+│   │   ├── repositories/    # Repository implementations
+│   │   └── services/        # Infrastructure services
+│   └── interfaces/          # User interface
+│       ├── app/            # App configuration
+│       └── components/     # Angular components
+├── angular.json            # Angular configuration
+├── package.json            # Node dependencies
+├── tsconfig.json          # TypeScript configuration
+├── Dockerfile             # Docker configuration
+├── docker-compose.yml     # Docker Compose configuration
+└── nginx.conf             # Nginx configuration
+```
 
-- Node.js (v18 or higher)
-- npm or yarn
-- Docker (for containerization)
+## Features
 
-### Installation
+- User management system with CRUD operations
+- Clean Architecture implementation
+- Material Design UI with Angular Material
+- TypeScript for type safety
+- Docker containerization for easy deployment
+- Production-ready Nginx configuration
+
+## Prerequisites
+
+- Node.js 18+ and npm
+- Docker and Docker Compose (for containerized deployment)
+- Angular CLI (optional, for development)
+
+## Installation
 
 1. Clone the repository:
 ```bash
@@ -60,16 +108,16 @@ cd nuevasoss
 npm install
 ```
 
-### Development
+## Development
 
 Run the development server:
 ```bash
 npm start
 ```
 
-Navigate to `http://localhost:4200/`. The app will automatically reload if you change any source files.
+Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
 
-### Building
+## Building
 
 Build the project for production:
 ```bash
@@ -78,16 +126,21 @@ npm run build:prod
 
 The build artifacts will be stored in the `dist/` directory.
 
-### Docker
+## Docker Deployment
 
-Build and run with Docker:
+1. Build the Docker image:
 ```bash
-docker-compose up --build
+docker-compose build
+```
+
+2. Run the container:
+```bash
+docker-compose up -d
 ```
 
 The application will be available at `http://localhost:8080/`.
 
-### Testing
+## Testing
 
 Run unit tests:
 ```bash
@@ -99,73 +152,38 @@ Run end-to-end tests:
 npm run e2e
 ```
 
-### Linting
+## Linting and Formatting
 
-Run the linter:
+Run ESLint:
 ```bash
 npm run lint
 ```
 
-Format code:
+Format code with Prettier:
 ```bash
 npm run format
 ```
 
-## Project Structure
-
-```
-nuevasoss/
-├── src/
-│   ├── domain/                 # Core business logic
-│   │   ├── entities/          # Business entities
-│   │   ├── value-objects/     # Value objects
-│   │   ├── repositories/      # Repository interfaces
-│   │   └── services/          # Domain services
-│   ├── application/           # Application business rules
-│   │   ├── use-cases/        # Use case implementations
-│   │   ├── dtos/             # Data transfer objects
-│   │   └── ports/            # Port interfaces
-│   ├── infrastructure/        # External concerns
-│   │   ├── repositories/     # Repository implementations
-│   │   └── services/         # External service adapters
-│   └── interfaces/           # UI and external interfaces
-│       ├── components/       # Angular components
-│       ├── services/         # Angular services
-│       ├── modules/          # Angular modules
-│       └── routes/           # Application routes
-├── angular.json              # Angular configuration
-├── package.json             # Node dependencies
-├── tsconfig.json            # TypeScript configuration
-├── Dockerfile               # Docker configuration
-├── docker-compose.yml       # Docker Compose configuration
-└── README.md               # This file
+Check formatting:
+```bash
+npm run format:check
 ```
 
-## Features
+## Clean Architecture Benefits
 
-- User management (Create, Read, List users)
-- Clean architecture implementation
-- Responsive Material Design UI
-- Docker containerization
-- TypeScript strict mode
-- ESLint and Prettier configuration
-- Production-ready build configuration
-
-## Architecture Benefits
-
-1. **Separation of Concerns**: Each layer has a specific responsibility
-2. **Testability**: Business logic is isolated from frameworks
-3. **Flexibility**: Easy to swap implementations (e.g., database, UI framework)
-4. **Maintainability**: Clear structure makes the codebase easier to understand
-5. **Scalability**: New features can be added without affecting existing code
+1. **Independence**: Business logic is independent of frameworks, databases, and external agencies
+2. **Testability**: Business rules can be tested without UI, database, or external dependencies
+3. **Flexibility**: Easy to change frameworks or databases without affecting business logic
+4. **Maintainability**: Clear separation of concerns makes the code easier to understand and modify
 
 ## Contributing
 
-1. Follow the clean architecture principles
-2. Ensure all tests pass
-3. Run linter and formatter before committing
-4. Keep commits atomic and well-described
+1. Follow the existing Clean Architecture patterns
+2. Place code in the appropriate layer
+3. Ensure all tests pass
+4. Follow the TypeScript and Angular style guides
+5. Update documentation as needed
 
 ## License
 
-[Add your license information here]
+This project is licensed under the MIT License - see the LICENSE file for details.

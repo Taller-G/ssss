@@ -1,5 +1,6 @@
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { AppModule } from './interfaces/modules/app.module';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './interfaces/app/app.component';
+import { appConfig } from './interfaces/app/app.config';
 
-platformBrowserDynamic().bootstrapModule(AppModule)
+bootstrapApplication(AppComponent, appConfig)
   .catch(err => console.error(err));

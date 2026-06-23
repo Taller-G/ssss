@@ -1,5 +1,5 @@
 export interface GetUserInputDto {
-  id: string;
+  userId: string;
 }
 
 export interface GetUserOutputDto {

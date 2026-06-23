@@ -6,8 +6,6 @@ export interface ListUsersInputDto {
 export interface UserListItemDto {
   id: string;
   email: string;
-  firstName: string;
-  lastName: string;
   fullName: string;
   isActive: boolean;
   createdAt: string;

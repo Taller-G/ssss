@@ -1,53 +1,48 @@
 import { User } from '@domain/entities/user.entity';
 import { Email } from '@domain/value-objects/email.value-object';
 import { UserId } from '@domain/value-objects/user-id.value-object';
-import { UserRepositoryInterface } from '@domain/repositories/user.repository.interface';
+import { UserRepository } from '@domain/repositories/user.repository';
 import { UserValidationService } from '@domain/services/user-validation.service';
 import { CreateUserInputDto, CreateUserOutputDto } from '../dtos/create-user.dto';
-import { PasswordHasherInterface } from '../ports/password-hasher.interface';
+import { IdGenerator } from '../ports/id-generator.port';
+import { PasswordHasher } from '../ports/password-hasher.port';
 
 export class CreateUserUseCase {
   constructor(
-    private readonly userRepository: UserRepositoryInterface,
+    private readonly userRepository: UserRepository,
     private readonly userValidationService: UserValidationService,
-    private readonly passwordHasher: PasswordHasherInterface,
+    private readonly idGenerator: IdGenerator,
+    private readonly passwordHasher: PasswordHasher
   ) {}
 
-  async execute(input: CreateUserInputDto): Promise<CreateUserOutputDto> {
-    // Validate password
-    this.userValidationService.validatePassword(input.password);
-
-    // Create value objects
-    const email = new Email(input.email);
-    const userId = UserId.generate();
-
-    // Check if email is available
-    const isEmailAvailable = await this.userValidationService.isEmailAvailable(email);
-    if (!isEmailAvailable) {
-      throw new Error('Email is already in use');
-    }
-
+  async execute(dto: CreateUserInputDto): Promise<CreateUserOutputDto> {
+    // Validate input
+    const email = new Email(dto.email);
+    
+    // Check if email is unique
+    await this.userValidationService.validateUniqueEmail(email);
+    
+    // Validate password strength
+    this.userValidationService.validatePasswordStrength(dto.password);
+    
     // Hash password
-    const hashedPassword = await this.passwordHasher.hash(input.password);
-
+    const hashedPassword = await this.passwordHasher.hash(dto.password);
+    
     // Create user entity
     const user = new User({
-      id: userId,
+      id: new UserId(this.idGenerator.generate()),
       email,
-      firstName: input.firstName,
-      lastName: input.lastName,
+      firstName: dto.firstName,
+      lastName: dto.lastName,
       isActive: true,
       createdAt: new Date(),
-      updatedAt: new Date(),
+      updatedAt: new Date()
     });
-
-    // Save user
+    
+    // Save user (password would be saved separately in a real implementation)
     await this.userRepository.save(user);
-
-    // Store password hash separately (in a real app, this would be in a separate service)
-    // For this example, we're focusing on the clean architecture pattern
-
-    // Return DTO
+    
+    // Return output DTO
     return {
       id: user.id.getValue(),
       email: user.email.getValue(),
@@ -55,7 +50,7 @@ export class CreateUserUseCase {
       lastName: user.lastName,
       fullName: user.fullName,
       isActive: user.isActive,
-      createdAt: user.createdAt.toISOString(),
+      createdAt: user.createdAt.toISOString()
     };
   }
 }

@@ -1,58 +1,42 @@
 /* You can add global styles to this file, and also import other style files */
-html, body {
-  height: 100%;
-  margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+html, body { 
+  height: 100%; 
+}
+
+body { 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
   background-color: #fafafa;
 }
 
-/* Material overrides */
-.mat-mdc-card {
-  margin-bottom: 16px;
+/* Angular Material Typography */
+.mat-typography {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
 /* Utility classes */
-.full-width {
-  width: 100%;
-}
-
-.text-center {
-  text-align: center;
-}
-
-/* Responsive container */
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 20px;
 }
 
-/* Loading states */
-.skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
+/* Global form styles */
+.mat-form-field {
+  width: 100%;
 }
 
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
+/* Loading spinner */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+/* Responsive utilities */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
   }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-/* Error states */
-.error-message {
-  color: #f44336;
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-/* Success states */
-.success-message {
-  color: #4caf50;
-  font-size: 14px;
-  margin-top: 8px;
 }

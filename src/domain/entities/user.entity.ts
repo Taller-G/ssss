@@ -13,7 +13,7 @@ export interface UserProps {
 
 export class User {
   private readonly _id: UserId;
-  private _email: Email;
+  private readonly _email: Email;
   private _firstName: string;
   private _lastName: string;
   private _isActive: boolean;
@@ -21,8 +21,8 @@ export class User {
   private _updatedAt: Date;
 
   constructor(props: UserProps) {
-    this.validateFirstName(props.firstName);
-    this.validateLastName(props.lastName);
+    this.validateName(props.firstName, 'firstName');
+    this.validateName(props.lastName, 'lastName');
 
     this._id = props.id;
     this._email = props.email;
@@ -65,26 +65,12 @@ export class User {
     return this._updatedAt;
   }
 
-  updateEmail(email: Email): void {
-    this._email = email;
-    this.updateTimestamp();
-  }
-
-  updateName(firstName: string, lastName: string): void {
-    this.validateFirstName(firstName);
-    this.validateLastName(lastName);
-    
-    this._firstName = firstName;
-    this._lastName = lastName;
-    this.updateTimestamp();
-  }
-
   activate(): void {
     if (this._isActive) {
       throw new Error('User is already active');
     }
     this._isActive = true;
-    this.updateTimestamp();
+    this._updatedAt = new Date();
   }
 
   deactivate(): void {
@@ -92,28 +78,24 @@ export class User {
       throw new Error('User is already inactive');
     }
     this._isActive = false;
-    this.updateTimestamp();
-  }
-
-  private validateFirstName(firstName: string): void {
-    if (!firstName || firstName.trim().length === 0) {
-      throw new Error('First name cannot be empty');
-    }
-    if (firstName.length > 100) {
-      throw new Error('First name cannot exceed 100 characters');
-    }
-  }
-
-  private validateLastName(lastName: string): void {
-    if (!lastName || lastName.trim().length === 0) {
-      throw new Error('Last name cannot be empty');
-    }
-    if (lastName.length > 100) {
-      throw new Error('Last name cannot exceed 100 characters');
-    }
-  }
-
-  private updateTimestamp(): void {
     this._updatedAt = new Date();
+  }
+
+  updateName(firstName: string, lastName: string): void {
+    this.validateName(firstName, 'firstName');
+    this.validateName(lastName, 'lastName');
+    
+    this._firstName = firstName;
+    this._lastName = lastName;
+    this._updatedAt = new Date();
+  }
+
+  private validateName(name: string, fieldName: string): void {
+    if (!name || name.trim().length === 0) {
+      throw new Error(`${fieldName} cannot be empty`);
+    }
+    if (name.length > 100) {
+      throw new Error(`${fieldName} cannot exceed 100 characters`);
+    }
   }
 }

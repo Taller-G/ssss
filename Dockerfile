@@ -15,16 +15,16 @@ COPY . .
 # Build the application
 RUN npm run build:prod
 
-# Runtime stage
+# Production stage
 FROM nginx:alpine
 
-# Copy custom nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Copy nginx configuration
+COPY nginx.conf /etc/nginx/nginx.conf
 
 # Copy built application from builder stage
 COPY --from=builder /app/dist/nuevasoss /usr/share/nginx/html
 
-# Expose port
+# Expose port 80
 EXPOSE 80
 
 # Start nginx
